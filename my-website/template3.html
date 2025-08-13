@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Editable CV Template</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .buttons {
+      text-align: center;
+      padding: 15px;
+      background: #eee;
+    }
+
+    .buttons button {
+      margin: 5px;
+      padding: 10px 20px;
+      background-color: #4b2354;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .cv-container {
+      display: flex;
+      flex: 1;
+      flex-direction: row;
+    }
+
+    .left-panel {
+      background-color: #4b2354;
+      color: white;
+      width: 30%;
+      padding: 30px;
+    }
+
+    .right-panel {
+      background-color: white;
+      width: 70%;
+      padding: 30px;
+    }
+
+    h2, h3 {
+      margin-bottom: 10px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 5px;
+    }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .editable {
+      min-height: 20px;
+      padding: 2px;
+      margin-bottom: 5px;
+      outline: none;
+    }
+
+    .editable:focus {
+      background-color: #f0f0f0;
+    }
+
+    .skills-list, .lang-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .dot-level {
+      display: inline-block;
+      height: 10px;
+      width: 10px;
+      margin-right: 4px;
+      border-radius: 50%;
+      background-color: white;
+      opacity: 0.3;
+    }
+
+    .dot-level.active {
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .cv-container {
+        flex-direction: column;
+      }
+
+      .left-panel, .right-panel {
+        width: 100%;
+      }
+    }
+    .download-btn {
+      padding: 12px 24px;
+      background-color: #94176d;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .download-btn:hover {
+      background-color: #45a049;
+    }
+     ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .language-name {
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      font-weight: bold;
+      width: 80px;
+    }
+
+    .dot-level {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background-color: lightgray;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+
+    .dot-level.active {
+      background-color: #4CAF50;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="buttons">
+    <button onclick="saveToLocalStorage()">💾 Save</button>
+    <button onclick="window.print()">🖨️ Print</button>
+    <button class="download-btn" onclick="downloadFile()">Download File</button>
+
+  </div>
+
+  <div class="cv-container">
+    <div class="left-panel">
+      <h2 class="editable" contenteditable="true">Smith</h2>
+      <p class="editable" contenteditable="true"><strong>Customer-Focused and Target-Oriented Sales Assistant with 9 Years’ Experience</strong></p>
+
+      <div class="section">
+        <h3>Personal details</h3>
+        <p class="editable" contenteditable="true">📧 smith@example.com</p>
+        <p class="editable" contenteditable="true">📞 +44 76345 460784</p>
+        <p class="editable" contenteditable="true">📍 19 Lights Road, OX1 1AA Oxford</p>
+        <p class="editable" contenteditable="true">🔗 linkedin.com/in/jane-smith</p>
+      </div>
+
+      <div class="section">
+        <h3>Skills</h3>
+        <ul class="skills-list">
+          <li class="editable" contenteditable="true">Communication: Building relationships with customers</li>
+          <li class="editable" contenteditable="true">Software: POS Systems (Lightspeed, Vend)</li>
+          <li class="editable" contenteditable="true">Product Knowledge: Health & beauty</li>
+          <li class="editable" contenteditable="true">Leadership: Staff training</li>
+          <li class="editable" contenteditable="true">Accounting: Processing £2,000 daily</li>
+          <li class="editable" contenteditable="true">Customer Service: 98% satisfaction</li>
+          <li class="editable" contenteditable="true">Visual merchandising</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h3>Languages</h3>
+       <ul id="language-list">
+    <li>
+      <input class="language-name" value="English" />
+      <span class="dot-level"></span>
+      <span class="dot-level"></span>
+      <span class="dot-level"></span>
+      <span class="dot-level"></span>
+      <span class="dot-level"></span>
+    </li>
+    <li>
+      <input class="language-name" value="German" />
+      <span class="dot-level"></span>
+      <span class="dot-level"></span>
+      <span class="dot-level"></span>
+      <span class="dot-level"></span>
+      <span class="dot-level"></span>
+    </li>
+    <li>
+      <input class="language-name" value="French" />
+      <span class="dot-level"></span>
+      <span class="dot-level"></span>
+      <span class="dot-level"></span>
+      <span class="dot-level"></span>
+      <span class="dot-level"></span>
+    </li>
+  </ul>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="section">
+        <h3>Profile</h3>
+        <p class="editable" contenteditable="true">
+          I am a customer-focused and target-oriented sales assistant with 9 years’ experience. My key achievements include generating £1,000 in additional monthly revenue and being named the best sales assistant in the first month at Bodyshop.
+        </p>
+      </div>
+
+      <div class="section">
+        <h3>Employment</h3>
+        <p class="editable" contenteditable="true"><strong>Sep 2018 - Present</strong><br>
+        Sales Assistant – Debenhams<br>
+        • Reached £2,000 daily sales target<br>
+        • Trained new staff<br>
+        • Implemented stock system<br>
+        • Processed POS payments</p>
+
+        <p class="editable" contenteditable="true"><strong>Feb 2016 - Aug 2018</strong><br>
+        Sales Assistant – Superdrug, Oxford<br>
+        • Exceeded sales targets by 20%<br>
+        • Promoted skincare products<br>
+        • Warehouse delivery receipt<br>
+        • Customer advice</p>
+
+        <p class="editable" contenteditable="true"><strong>Mar 2012 - Jan 2015</strong><br>
+        Sales Assistant – Bodyshop, Oxford<br>
+        • Named best sales assistant<br>
+        • 98% customer satisfaction<br>
+        • POS transactions<br>
+        • Store promotions</p>
+      </div>
+
+      <div class="section">
+        <h3>Education</h3>
+        <p class="editable" contenteditable="true"><strong>Aug 2011 - Sep 2011</strong><br>
+        Level 2 Certificate in Retail Skills – City & Guilds, <br>
+        • Displaying and promoting products<br>
+        • Stock at required levels<br>
+        • Helping customers choose</p>
+      </div>
+    </div>
+  </div>
+
+   <script>
+    function downloadFile() {
+      const text = "This is a sample downloadable file created using JavaScript.";
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sample.txt';
+      a.click();
+
+      URL.revokeObjectURL(url); // Clean up
+    }
+    document.querySelectorAll('#language-list li').forEach(li => {
+      const dots = li.querySelectorAll('.dot-level');
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+          // Activate dots up to clicked index
+          dots.forEach((d, i) => {
+            d.classList.toggle('active', i <= index);
+          });
+        });
+      });
+    });
+  </script>
+    
+</html>

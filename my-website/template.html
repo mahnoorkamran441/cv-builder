@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Editable CV Template</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      display: flex;
+      height: 100vh;
+    }
+
+    .cv-form {
+      width: 35%;
+      padding: 20px;
+      overflow-y: scroll;
+      background: #f0f0f0;
+    }
+
+    .cv-form input,
+    .cv-form textarea {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 8px;
+    }
+
+    .cv-preview {
+      width: 65%;
+      display: flex;
+      background: white;
+    }
+
+    .left {
+      background:rgb(199, 199, 237);
+      color: white;
+      width: 30%;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .left img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    .right {
+      padding: 20px;
+      width: 70%;
+    }
+
+    h2, h3 {
+      margin-bottom: 10px;
+    }
+
+    #downloadBtn {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    #downloadBtn:hover {
+      background-color: #0056b3;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Form -->
+  <div class="cv-form">
+    <h2>Enter Your Details</h2>
+    <input type="file" id="imageUpload" accept="image/*" />
+    <input type="text" id="name" placeholder="Your Name" />
+    <input type="email" id="email" placeholder="Email" />
+    <input type="text" id="phone" placeholder="Phone" />
+    <textarea id="summary" placeholder="Summary"></textarea>
+    <textarea id="education" placeholder="Education"></textarea>
+    <textarea id="skills" placeholder="Skills (comma separated)"></textarea>
+
+    <button id="downloadBtn">Download PDF</button>
+  </div>
+
+  <!-- Preview -->
+  <div class="cv-preview" id="cvPreview">
+    <div class="left">
+      <img id="profilePic" src="" alt="Profile" />
+      <p id="previewEmail"></p>
+      <p id="previewPhone"></p>
+      
+    </div>
+    <div class="right">
+      <h2 id="previewName">Your Name</h2>
+      <h3>Summary</h3>
+      <p id="previewSummary"></p>
+      <h3>Education</h3>
+      <p id="previewEducation"></p>
+      <h3>Skills</h3>
+      <ul id="previewSkills"></ul>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    // Live Preview Update
+    function updatePreview() {
+      document.getElementById("previewName").innerText = document.getElementById("name").value || "Your Name";
+      document.getElementById("previewEmail").innerText = document.getElementById("email").value;
+      document.getElementById("previewPhone").innerText = document.getElementById("phone").value;
+      document.getElementById("previewSummary").innerText = document.getElementById("summary").value;
+      document.getElementById("previewEducation").innerText = document.getElementById("education").value;
+
+      const skillsInput = document.getElementById("skills").value;
+      const skillsList = document.getElementById("previewSkills");
+      skillsList.innerHTML = "";
+      skillsInput.split(",").forEach(skill => {
+        if (skill.trim()) {
+          const li = document.createElement("li");
+          li.innerText = skill.trim();
+          skillsList.appendChild(li);
+        }
+      });
+    }
+
+    document.querySelectorAll(".cv-form input, .cv-form textarea").forEach(input => {
+      input.addEventListener("input", () => {
+        updatePreview();
+        localStorage.setItem(input.id, input.value);
+      });
+    });
+
+    // Load data from localStorage
+    window.addEventListener("DOMContentLoaded", () => {
+      const ids = ["name", "email", "phone", "summary", "education", "skills"];
+      ids.forEach(id => {
+        const val = localStorage.getItem(id);
+        if (val) {
+          document.getElementById(id).value = val;
+        }
+      });
+      updatePreview();
+    });
+
+    // Image Upload
+    document.getElementById("imageUpload").addEventListener("change", function (event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          document.getElementById("profilePic").src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Download PDF
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const element = document.getElementById("cvPreview");
+      html2pdf().from(element).save("MyCV.pdf");
+    });
+
+    
+
+  

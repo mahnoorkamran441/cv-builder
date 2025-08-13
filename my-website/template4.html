@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Editable CV Template</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    .cv-container {
+      background: white;
+      max-width: 800px;
+      margin: auto;
+      padding: 30px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .btns {
+      text-align: right;
+      margin-bottom: 20px;
+    }
+
+    button {
+      margin-left: 10px;
+      padding: 8px 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .edit-btn { background-color: #007bff; color: white; }
+    .save-btn { background-color: #28a745; color: white; }
+    .print-btn { background-color: #ffc107; color: black; }
+
+    h1, h2 {
+      margin-bottom: 5px;
+    }
+
+    .section {
+      margin-bottom: 25px;
+    }
+
+    .section-title {
+      background-color: #004d40;
+      color: white;
+      padding: 10px;
+      font-size: 18px;
+    }
+
+    .editable {
+      padding: 10px;
+      border: 1px solid #ccc;
+      min-height: 40px;
+      white-space: pre-wrap;
+    }
+
+    .editable:focus {
+      outline: 2px dashed #007bff;
+    }
+
+    @media screen and (max-width: 600px) {
+      .cv-container {
+        padding: 15px;
+      }
+    }
+    .download-btn {
+      padding: 12px 24px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .download-btn:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+<div class="cv-container" id="cv">
+  <div class="btns">
+    <button class="edit-btn" onclick="makeEditable()">Edit</button>
+    <button class="save-btn" onclick="saveCV()">Save</button>
+    <button class="print-btn" onclick="window.print()">Print</button>
+     <button class="download-btn" onclick="downloadFile()">Download File</button>
+
+  </div>
+
+  <h1 contenteditable="false" class="editable" id="name"> Jack Madison</h1>
+  <h3 contenteditable="false" class="editable" id="title">Masters-Qualified Pharmacist</h3>
+
+  <div class="section">
+    <div class="section-title">Personal details</div>
+    <div class="editable" contenteditable="false" id="details">
+      <strong>Email:</strong> jack_madison@example.com<br>
+      <strong>Phone:</strong> +44 76378 896573<br>
+      <strong>Address:</strong> 10 Heyward Close, BD11 1ND Leeds<br>
+      <strong>LinkedIn:</strong> linkedin.com/in/peter-madison<br>
+      <strong>GPhC Registration:</strong> No. 2056789
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Profile</div>
+    <div class="editable" contenteditable="false" id="profile">
+      I am a qualified pharmacist, adept at administering medication and monitoring supplies. With a Master’s degree in pharmacy (MPharm), I have a strong pharmacological and medical background, as well as in-depth knowledge of GPhC standards.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Employment</div>
+    <div class="editable" contenteditable="false" id="employment">
+      <strong>Pharmacist – Taylor’s Pharmacy, Leeds (Sep 2019 – Present)</strong><br>
+      • Managing inventory of medicines, ensuring the correct preparation of prescriptions.<br>
+      • Administering flu vaccinations.<br>
+      • Liaising with pharmaceutical companies.<br>
+      • Creating and updating SOPs and conducting audits.<br><br>
+
+      <strong>Student Pharmacist – Boots Pharmacy, Leeds (Sep 2018 – Aug 2019)</strong><br>
+      • Dispensed advice and handled 50 prescriptions daily.<br>
+      • Supported staff as a locum pharmacist.<br>
+      • Maintained audit records and managed stock.<br>
+      • Helped reduce customer wait times by 50%.
+    </div>
+  </div>
+</div>
+
+<script>
+  function makeEditable() {
+    const fields = document.querySelectorAll('.editable');
+    fields.forEach(field => field.contentEditable = true);
+    alert("Now you can edit the CV. Make your changes and click 'Save'.");
+  }
+
+  function saveCV() {
+    const data = {
+      name: document.getElementById("name").innerText,
+      title: document.getElementById("title").innerText,
+      details: document.getElementById("details").innerHTML,
+      profile: document.getElementById("profile").innerHTML,
+      employment: document.getElementById("employment").innerHTML,
+    };
+    localStorage.setItem("savedCV", JSON.stringify(data));
+    alert("CV saved successfully!");
+  }
+   function downloadFile() {
+      const text = "This is a sample downloadable file created using JavaScript.";
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sample.txt';
+      a.click();
+
+      URL.revokeObjectURL(url); // Clean up
+    }
+
+  
+</script>
+
+</body>
+</html>
